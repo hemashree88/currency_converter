@@ -1,0 +1,6 @@
+env/
+pycache/
+db.sqlite 3
+*.pyc 
+*.log
+.vscode/

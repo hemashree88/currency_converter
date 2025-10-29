@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title> Currency Converter </title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at 30% 20%, #001f3f, #000814, #001233);
+            font-family: 'Poppins', sans-serif;
+            color: #e0f7fa;
+        }
+
+        .box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 0 25px rgba(0, 150, 255, 0.4);
+            text-align: center;
+            width: 400px;
+        }
+
+        h1 {
+            color: #66ccff;
+            margin-bottom: 20px;
+        }
+
+        input, select {
+            width: 85%;
+            padding: 10px;
+            margin: 8px 0;
+            border: none;
+            border-radius: 10px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        button {
+            background: linear-gradient(45deg, #007bff, #00b4d8);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            background: linear-gradient(45deg, #00b4d8, #007bff);
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #aaf0ff;
+        }
+
+        footer {
+            margin-top: 15px;
+            font-size: 12px;
+            color: #5cc9f5;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1> Currency Converter </h1>
+        <form method="POST">
+            {% csrf_token %}
+            <input type="number" name="amount" value="{{ amount }}" placeholder="Enter amount" required><br>
+
+            <select name="from_currency" required>
+                {% for currency in currencies %}
+                <option value="{{ currency }}" {% if from_currency == currency %}selected{% endif %}>{{ currency }}</option>
+                {% endfor %}
+            </select><br>
+
+            <select name="to_currency" required>
+                {% for currency in currencies %}
+                <option value="{{ currency }}" {% if to_currency == currency %}selected{% endif %}>{{ currency }}</option>
+                {% endfor %}
+            </select><br>
+
+            <button type="submit">Convert</button>
+        </form>
+
+        {% if converted %}
+        <div class="result">
+            <p><strong>{{ amount }}</strong> {{ from_currency }} = <strong>{{ converted }}</strong> {{ to_currency }}</p>
+        </div>
+        {% endif %}
+
+        <footer> Live Currency Conversion </footer>
+    </div>
+</body>
+</html>
